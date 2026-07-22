@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かみがたり｜古事記えほん × The Kojiki Code</title>
+<meta name="description" content="日本最古の神話「古事記」を子どもと世界に届ける。かみがたりの公式リンクまとめ。">
+<style>
+  :root {
+    --navy: #0a1128;
+    --navy-deep: #060a1a;
+    --gold: #C9A227;
+    --gold-soft: rgba(201, 162, 39, 0.35);
+    --text-main: #f2ead9;
+    --text-sub: #b9b2a0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--navy);
+  }
+
+  body {
+    font-family: "Yu Mincho", "Hiragino Mincho ProN", "游明朝", serif;
+    color: var(--text-main);
+    background:
+      radial-gradient(circle at 20% 10%, rgba(201,162,39,0.08), transparent 40%),
+      radial-gradient(circle at 80% 0%, rgba(201,162,39,0.06), transparent 45%),
+      radial-gradient(ellipse at 50% 100%, rgba(255,255,255,0.04), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px 64px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* さりげない星 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 10% 20%, rgba(201,162,39,0.6), transparent),
+      radial-gradient(1px 1px at 80% 15%, rgba(242,234,217,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 60% 8%, rgba(201,162,39,0.5), transparent),
+      radial-gradient(1px 1px at 30% 35%, rgba(242,234,217,0.4), transparent),
+      radial-gradient(1.5px 1.5px at 90% 60%, rgba(201,162,39,0.4), transparent),
+      radial-gradient(1px 1px at 15% 75%, rgba(242,234,217,0.3), transparent),
+      radial-gradient(1.5px 1.5px at 70% 85%, rgba(201,162,39,0.35), transparent);
+    background-repeat: no-repeat;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logo {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--gold-soft), 0 8px 24px rgba(0,0,0,0.4);
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-size: 1.28rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: center;
+    margin: 0 0 6px;
+    color: var(--text-main);
+    line-height: 1.5;
+  }
+
+  h1 .brand {
+    color: var(--gold);
+  }
+
+  .tagline {
+    text-align: center;
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: var(--text-sub);
+    margin: 14px 0 36px;
+    letter-spacing: 0.02em;
+  }
+
+  .tagline .jp { display: block; }
+  .tagline .en {
+    display: block;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-style: italic;
+    font-size: 0.82rem;
+    margin-top: 6px;
+    color: #8f8a78;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold-soft);
+    margin-bottom: 36px;
+  }
+
+  .links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .link-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 18px 22px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border: 1px solid var(--gold-soft);
+    border-radius: 14px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.98rem;
+    letter-spacing: 0.02em;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .link-btn .icon {
+    font-size: 1.25rem;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 28px;
+    text-align: center;
+  }
+
+  .link-btn .label {
+    flex: 1;
+  }
+
+  .link-btn .label .sub {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-sub);
+    margin-top: 3px;
+    font-family: "Georgia", "Times New Roman", serif;
+    letter-spacing: 0.03em;
+  }
+
+  .link-btn .arrow {
+    color: var(--gold);
+    opacity: 0.7;
+    font-size: 0.9rem;
+  }
+
+  .link-btn:hover,
+  .link-btn:focus-visible {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px var(--gold-soft), 0 0 24px rgba(201,162,39,0.18);
+    background: linear-gradient(180deg, rgba(201,162,39,0.08), rgba(201,162,39,0.02));
+  }
+
+  .link-btn:active {
+    transform: scale(0.98);
+  }
+
+  footer {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 0.72rem;
+    color: #6b6858;
+    letter-spacing: 0.05em;
+  }
+
+  footer .kanji {
+    color: var(--gold);
+    opacity: 0.6;
+  }
+
+  @media (min-width: 480px) {
+    .page { padding-top: 12px; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <img src="images/logo.png" alt="かみがたり ロゴ" class="logo">
+
+    <h1>かみがたり<br><span class="brand">古事記えほん × The Kojiki Code</span></h1>
+
+    <p class="tagline">
+      <span class="jp">日本最古の神話「古事記」を子どもと世界に届ける</span>
+      <span class="en">Bringing Japan's oldest mythology to children and the world</span>
+    </p>
+
+    <div class="divider"></div>
+
+    <nav class="links">
+      <a class="link-btn" href="https://kamigatari.gumroad.com/l/kojiki-picture-book-bundle" target="_blank" rel="noopener">
+        <span class="icon">📖</span>
+        <span class="label">古事記えほんシリーズ<span class="sub">Kojiki Picture Books — Gumroad</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-btn" href="https://kamigatari.gumroad.com/l/kojiki-code-complete-set" target="_blank" rel="noopener">
+        <span class="icon">📜</span>
+        <span class="label">The Kojiki Code<span class="sub">Business Wisdom from the Myths — Gumroad</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-btn" href="https://note.com/kamigatari369" target="_blank" rel="noopener">
+        <span class="icon">✒️</span>
+        <span class="label">note記事一覧<span class="sub">note.com/kamigatari369</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-btn" href="https://www.instagram.com/kamigatari369" target="_blank" rel="noopener">
+        <span class="icon">📷</span>
+        <span class="label">Instagram<span class="sub">@kamigatari369</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-btn" href="https://fiverr.com/codecraftsman36/write-japanese-mythology-inspired-leadership-and-business-content-in-english" target="_blank" rel="noopener">
+        <span class="icon">✍️</span>
+        <span class="label">コンテンツライティング<span class="sub">Fiverr Gig</span></span>
+        <span class="arrow">›</span>
+      </a>
+    </nav>
+
+    <footer>
+      <span class="kanji">氣</span> かみがたり Kamigatari
+    </footer>
+  </div>
+</body>
+</html>
